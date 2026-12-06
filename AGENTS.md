@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+# Project architecture
+- Keep the existing TanStack Start/Vite/React stack and Lovable Cloud; do not replace its router or add a second backend, because the managed runtime and generated auth integration depend on this setup.
+- Keep invoice rules separate from NRS transport; all NRS calls go through a server-side adapter with an explicitly labelled mock, because the live contract is not yet confirmed against staging.
+- Use the Cloud-managed migration workflow for schema changes; grant least privilege before enabling RLS and adding policies, because tenant isolation must be enforced by the database.
